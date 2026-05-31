@@ -1,0 +1,28 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid, HeroPanel, Timeline} from '@site/src/components/snowkit/sections';
+import {BarChart2, BookOpen, Bot, Database, FileText, Layers, MessageSquare, ShieldCheck, Terminal, Users, Video, Zap} from 'lucide-react';
+
+export const genAiContent = {
+  hero: {tagline: 'Generative AI', description: 'Harness the full power of Snowflake Cortex and large language models. Build, evaluate, and deploy production-ready GenAI pipelines directly on your data platform — no data movement required.', primaryButton: 'Start Building', secondaryButton: 'View Documentation', performanceCard: {title: 'LLM Performance', metricLabel: 'Latency P95', metricValue: '320ms'}},
+  lifecycle: {title: 'GenAI Development Lifecycle', subtitle: 'End-to-end tooling for every stage of your AI workflow', steps: [{step: 'Step 01', title: 'Data Preparation', description: 'Curate, clean, and chunk your structured and unstructured data into AI-ready formats.', icon: Database}, {step: 'Step 02', title: 'Model Selection', description: 'Choose from top-tier LLMs including Mistral, Llama, and Claude, all hosted natively in Snowflake.', icon: Bot}, {step: 'Step 03', title: 'Prompt Engineering', description: 'Design, version, and evaluate prompts using the built-in Prompt Hub for consistent outputs.', icon: MessageSquare}, {step: 'Step 04', title: 'Deploy & Monitor', description: 'Ship AI-powered features with usage analytics, cost tracking, and drift detection.', icon: BarChart2}]},
+  features: {card1: {title: 'Cortex Vector Store', description: 'Store and search high-dimensional embeddings natively in Snowflake. Power semantic search, RAG pipelines, and recommendation engines without a separate vector database.', icon: Layers}, card2: {title: 'Prompt Hub', description: 'Centralize prompt management with version control, A/B testing, and performance scoring across all your AI applications.', icon: Terminal}, card3: {title: 'Privacy & Governance', description: 'All LLM calls stay within your Snowflake perimeter. Your data is never used to train external models. Full audit trail on every inference.', icon: ShieldCheck}},
+  cta: {title: 'Build Your First GenAI App in Minutes', description: 'Access pre-built templates, interactive notebooks, and expert documentation to accelerate your path from prototype to production.', resources: [{title: 'RAG Templates', icon: BookOpen}, {title: 'Cortex Docs', icon: FileText}, {title: 'Video Guides', icon: Video}, {title: 'Community', icon: Users}]},
+};
+
+# Gen AI
+
+<HeroPanel badge={genAiContent.hero.tagline} title="Master Your Generative AI Workflow" description={genAiContent.hero.description} primaryButton={genAiContent.hero.primaryButton} secondaryButton={genAiContent.hero.secondaryButton} stats={{title: genAiContent.hero.performanceCard.title, label: genAiContent.hero.performanceCard.metricLabel, value: genAiContent.hero.performanceCard.metricValue}} />
+
+<Timeline steps={genAiContent.lifecycle.steps} />
+
+<div className="mt-10 grid gap-4 lg:grid-cols-3">
+  <CardGrid items={[genAiContent.features.card1, genAiContent.features.card2, genAiContent.features.card3]} columns="grid-cols-1 lg:grid-cols-3" />
+</div>
+
+<div className="mt-10 rounded-[32px] bg-gradient-to-br from-[#0D649A] to-[#12395B] p-8 text-white shadow-xl">
+  <h2 className="text-3xl font-bold">{genAiContent.cta.title}</h2>
+  <p className="mt-3 max-w-2xl text-white/80">{genAiContent.cta.description}</p>
+  <div className="mt-6 grid gap-3 md:grid-cols-4">
+    {genAiContent.cta.resources.map((resource) => <div key={resource.title} className="rounded-2xl bg-white/10 px-4 py-3 text-sm font-medium">{resource.title}</div>)}
+  </div>
+</div>

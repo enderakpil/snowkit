@@ -1,0 +1,28 @@
+import {CardGrid, HeroPanel, SectionTitle, Timeline} from '@site/src/components/snowkit/sections';
+import {FileText, GitMerge, ListChecks, PlayCircle, TerminalSquare, Users, Wrench, Zap} from 'lucide-react';
+
+export const migrationsContent = {
+  hero: {badge: 'LEARNING PATH', title: 'Master Your Data\nMigration', description: 'Discover how Snowkit simplifies the complex transition between legacy systems and modern cloud architectures. Our platform ensures every record moves with precision, integrity, and speed.', primaryButton: 'Start Guided Tour', secondaryButton: 'Watch Video', bgImageUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=80'},
+  lifecycle: {title: 'The Migration Lifecycle', subtitle: 'A deterministic 4-step process to flawless data transitions.', estimatedTime: 'Estimated time: 15 mins', steps: [{id: 'step-1', stepNumber: 'STEP 01', title: 'Schema Mapping', description: 'Automatically map source schemas to target tables. Our intelligent AI engine scans your source structure and suggests the optimal destination alignment, reducing manual overhead by 80%.', icon: GitMerge}, {id: 'step-2', stepNumber: 'STEP 02', title: 'Transformation Rules', description: 'Apply custom logic or DDL/DML conversions mid-flight. Cleanse data, mask PII, or reformat timestamps without writing a single line of external ETL code.', icon: Wrench}, {id: 'step-3', stepNumber: 'STEP 03', title: 'Validation', description: 'Run pre-migration checks to ensure data integrity. We verify data types, constraints, and relational dependencies before a single byte leaves your source environment.', icon: ListChecks}, {id: 'step-4', stepNumber: 'STEP 04', title: 'Execution', description: 'Start the secure, high-speed transfer. Monitor progress in real-time through our multi-threaded pipeline designed for petabyte-scale throughput.', icon: Zap}]},
+  advanced: {title: 'Advanced Concepts', concepts: [{id: 'adv-1', title: 'Zero-Downtime', description: 'Maintain full application availability during the migration. Our CDC (Change Data Capture) engine bridges the gap between old and new systems synchronously.'}, {id: 'adv-2', title: 'Integrity Guard', description: 'Cryptographic verification ensures that every packet sent matches its destination counterpart, preventing silent corruption in massive datasets.'}, {id: 'adv-3', title: 'Delta Synchronization', description: 'Only sync what has changed. Our smart indexing detects modified records since the last snapshot, making iterative migrations incredibly efficient.'}]},
+  resources: {title: 'Learning Resources', description: 'Expert guidance for every stage of your data journey.', linkText: 'Explore all resources', items: [{id: 'res-1', title: 'Best Practices Guide', subtitle: 'Scale to Petabytes', icon: FileText}, {id: 'res-2', title: 'Video Tutorials', subtitle: 'Visual Walkthroughs', icon: PlayCircle}, {id: 'res-3', title: 'CLI Documentation', subtitle: 'Automated Scripts', icon: TerminalSquare}, {id: 'res-4', title: 'Migration Community', subtitle: 'Peer Support', icon: Users}]},
+};
+
+# Migrations
+
+<HeroPanel badge={migrationsContent.hero.badge} title={migrationsContent.hero.title} description={migrationsContent.hero.description} primaryButton={migrationsContent.hero.primaryButton} secondaryButton={migrationsContent.hero.secondaryButton} image={migrationsContent.hero.bgImageUrl} />
+
+<div className="rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={migrationsContent.lifecycle.title} description={migrationsContent.lifecycle.subtitle} action={<span className="text-sm font-semibold text-[var(--ifm-color-emphasis-500)]">{migrationsContent.lifecycle.estimatedTime}</span>} />
+  <Timeline steps={migrationsContent.lifecycle.steps} />
+</div>
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={migrationsContent.advanced.title} />
+  <CardGrid items={migrationsContent.advanced.concepts} />
+</div>
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={migrationsContent.resources.title} description={migrationsContent.resources.description} action={<button className="text-sm font-bold text-[#0D649A] hover:underline">{migrationsContent.resources.linkText}</button>} />
+  <CardGrid items={migrationsContent.resources.items} />
+</div>

@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ifm-color-primary: #0d649a;
+  --ifm-color-primary-dark: #0b5a8a;
+  --ifm-color-primary-darker: #09547f;
+  --ifm-color-primary-darkest: #083f60;
+  --ifm-color-primary-light: #1073ae;
+  --ifm-color-primary-lighter: #1280c1;
+  --ifm-color-primary-lightest: #2a93d5;
+  --ifm-color-emphasis-100: #f7fafc;
+  --ifm-color-emphasis-200: #edf2f7;
+  --ifm-color-emphasis-300: #d7e3ec;
+  --ifm-color-emphasis-400: #afc3d6;
+  --ifm-color-emphasis-500: #7f97aa;
+  --ifm-color-emphasis-600: #5f7385;
+  --ifm-color-emphasis-700: #425466;
+  --ifm-color-emphasis-800: #243241;
+  --ifm-color-emphasis-900: #0f1720;
+  --ifm-background-color: #f7fbfd;
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.82);
+  --ifm-navbar-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  --ifm-footer-background-color: #0f1720;
+  --ifm-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(13, 100, 154, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #7fc6ea;
+  --ifm-color-primary-dark: #65b8e3;
+  --ifm-color-primary-darker: #55addd;
+  --ifm-color-primary-darkest: #3094cb;
+  --ifm-color-primary-light: #9bd4ef;
+  --ifm-color-primary-lighter: #b0def4;
+  --ifm-color-primary-lightest: #d0ebf8;
+  --ifm-background-color: #0b1220;
+  --ifm-navbar-background-color: rgba(11, 18, 32, 0.82);
+  --ifm-footer-background-color: #08101c;
+  --ifm-color-emphasis-100: #142033;
+  --ifm-color-emphasis-200: #1d2b41;
+  --ifm-color-emphasis-300: #324058;
+  --ifm-color-emphasis-400: #4a5a72;
+  --ifm-color-emphasis-500: #6b7d94;
+  --ifm-color-emphasis-600: #92a0b3;
+  --ifm-color-emphasis-700: #b9c4d2;
+  --ifm-color-emphasis-800: #d9e2eb;
+  --ifm-color-emphasis-900: #f5f8fb;
+  --docusaurus-highlighted-code-line-bg: rgba(127, 198, 234, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(13, 100, 154, 0.08), transparent 30%),
+    radial-gradient(circle at top right, rgba(18, 58, 91, 0.08), transparent 26%),
+    var(--ifm-background-color);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__docusaurus {
+  min-height: 100%;
+}
+
+a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.sk-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-shell-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sk-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-main-inner {
+  flex: 1 1 auto;
+}
+
+.sk-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.sk-page-full {
+  width: 100%;
+  padding: 0;
+}
+
+.sk-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 100, 154, 0.35) transparent;
+}
+
+.sk-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sk-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sk-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(13, 100, 154, 0.35);
+  border-radius: 999px;
+}
+
+.sk-shell .navbar {
+  display: none;
+}
+
+.sk-shell .footer {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .sk-shell-body {
+    flex-direction: column;
+  }
+
+  .sk-page {
+    padding-inline: 1rem;
+  }
+}
+
+.navbar,
+.footer {
+  backdrop-filter: blur(16px);
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .navbar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='dark'] .footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}

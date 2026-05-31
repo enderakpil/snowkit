@@ -1,0 +1,27 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid} from '@site/src/components/snowkit/sections';
+import {AlertTriangle, BarChart3, DollarSign, PieChart, Target, TrendingDown} from 'lucide-react';
+
+export const costManagementContent = {
+  header: {title: 'Cost Management', description: 'Optimize your Snowflake spending with proven cost reduction strategies'},
+  summary: {title: 'Reduce costs by up to 50%', description: 'Apply these strategies to significantly reduce your Snowflake bill'},
+  strategies: [
+    {title: 'Warehouse Right-Sizing', desc: 'Analyze query patterns to match warehouse sizes. Avoid over-provisioning by using WAREHOUSE_METERING_HISTORY.', savings: 'Up to 40%', icon: Target},
+    {title: 'Auto-Suspend & Resume', desc: 'Configure optimal auto-suspend intervals. Use 60s for interactive, 300s for ETL warehouses.', savings: 'Up to 25%', icon: TrendingDown},
+    {title: 'Query Optimization', desc: 'Use clustering keys, avoid SELECT *, leverage result caching, and partition pruning for cost reduction.', savings: 'Up to 30%', icon: BarChart3},
+    {title: 'Storage Optimization', desc: 'Manage Time Travel retention, use transient tables for staging, and monitor storage costs.', savings: 'Up to 20%', icon: PieChart},
+    {title: 'Resource Monitors', desc: 'Set credit quotas, configure alerts at 75%/90%/100% thresholds, and use account-level monitoring.', savings: 'Prevention', icon: AlertTriangle},
+    {title: 'Serverless Features', desc: 'Evaluate serverless tasks, Snowpipe, and auto-clustering costs vs. customer-managed alternatives.', savings: 'Varies', icon: DollarSign},
+  ],
+};
+
+# Cost Management
+
+<PageHeader title={costManagementContent.header.title} description={costManagementContent.header.description} />
+
+<div className="mb-8 rounded-[28px] bg-gradient-to-br from-[#12395B] to-[#0D649A] p-8 text-white">
+  <h2 className="text-2xl font-bold">{costManagementContent.summary.title}</h2>
+  <p className="mt-2 max-w-2xl text-sm leading-7 text-white/80">{costManagementContent.summary.description}</p>
+</div>
+
+<CardGrid items={costManagementContent.strategies} />

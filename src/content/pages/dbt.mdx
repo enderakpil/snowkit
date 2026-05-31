@@ -1,0 +1,34 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid, HeroPanel, SectionTitle, Timeline, ToolPanel} from '@site/src/components/snowkit/sections';
+import {BarChart3, FileText, Hexagon} from 'lucide-react';
+
+export const dbtContent = {
+  hero: {badge: 'DBT INTEGRATION', title: 'Power Your Data with', highlight: 'Native dbt Integration', description: 'Automate your dbt runs, visualize complex data lineage, and ensure top-tier data quality with zero infrastructure overhead. The power of dbt, enhanced by Snowkit\'s managed performance.', primaryButton: 'Get Started', secondaryButton: 'View Documentation', stats: {title: 'Cloud-Native Execution', description: 'Parallelized dbt execution across clustered nodes, ensuring your heaviest transformations finish in absolute minimums.', label: 'Optimization Rate', value: '+42%'}},
+  whyChoose: {title: 'Why Choose Native dbt?', description: 'Stop fighting infrastructure. Start shipping high-quality data models faster with an environment built for analytics engineers.', items: [{icon: FileText, title: 'Zero-Setup Environments', description: 'Skip the manual CLI configuration. Snowkit provides fully managed dbt environments pre-configured with your warehouse credentials and Git providers.'}, {icon: BarChart3, title: 'Automatic Scaling', description: 'From 10 models to 10,000. Our infrastructure dynamically scales resources for mega-runs, optimizing VHs spents and costs without manual tuning.'}, {icon: Hexagon, title: 'Integrated Metadata', description: 'Automatic extraction of dbt artifacts (manifest.json, catalog.json) to power documentation and data discovery natively within Snowkit.'}]},
+  lineage: {title: 'Live Lineage Tracking', description: 'Visualize how data flows from raw ingestion to your final BI dashboards. Track dependencies across multiple dbt projects and see the impact of upstream changes in real-time.', features: ['Impact analysis for breaking changes', 'Cross-project dependency mapping']},
+  infrastructure: {title: 'Managed Infrastructure', description: 'Forget about managing warehouse resource queues or orchestration clusters. We provide a specialized execution engine optimized strictly for dbt Core workflows.', cta: 'Explore Technical Specs'},
+  lifecycle: {title: 'The dbt Lifecycle on Snowkit', subtitle: 'An end-to-end trajectory to guarantee analytics CI robustness', steps: [{number: 1, title: 'Connect Repos', description: 'Join your dbt project via Github or GitLab. We automatically detect your models and configurations.'}, {number: 2, title: 'Configure Profiles', description: 'Securely mirror your warehouse integration using our encrypted environment variables vault.'}, {number: 3, title: 'Schedule & Monitor', description: 'Deploy near real-time to a schedule or trigger via API. Monitor runs with full logs and alerting.'}]},
+};
+
+# dbt
+
+<HeroPanel badge={dbtContent.hero.badge} title={dbtContent.hero.title} highlight={dbtContent.hero.highlight} description={dbtContent.hero.description} primaryButton={dbtContent.hero.primaryButton} secondaryButton={dbtContent.hero.secondaryButton} stats={dbtContent.hero.stats} />
+
+<SectionTitle title={dbtContent.whyChoose.title} description={dbtContent.whyChoose.description} />
+<CardGrid items={dbtContent.whyChoose.items} />
+
+<div className="mt-10 grid gap-6 lg:grid-cols-2">
+  <ToolPanel title={dbtContent.lineage.title} description={dbtContent.lineage.description} action="View lineage">
+    <ul className="space-y-2 text-sm text-[var(--ifm-color-emphasis-700)]">
+      {dbtContent.lineage.features.map((feature) => <li key={feature} className="flex items-center gap-2">• {feature}</li>)}
+    </ul>
+  </ToolPanel>
+  <ToolPanel title={dbtContent.infrastructure.title} description={dbtContent.infrastructure.description} action={dbtContent.infrastructure.cta}>
+    <div className="rounded-2xl border border-dashed border-[rgba(15,23,42,0.12)] p-6 text-sm text-[var(--ifm-color-emphasis-500)]">Managed dbt execution and orchestration happens here.</div>
+  </ToolPanel>
+</div>
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={dbtContent.lifecycle.title} description={dbtContent.lifecycle.subtitle} />
+  <Timeline steps={dbtContent.lifecycle.steps} />
+</div>

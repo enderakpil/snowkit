@@ -1,0 +1,88 @@
+.page {
+  padding: 2rem 0 4rem;
+}
+
+.header {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 0 1rem;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: min(56rem, 100vw);
+  height: 26rem;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(13, 100, 154, 0.16), transparent 36%),
+    radial-gradient(circle at 78% 24%, rgba(18, 58, 91, 0.12), transparent 34%);
+  pointer-events: none;
+}
+
+.breadcrumb {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumbLink {
+  color: var(--ifm-color-primary);
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.breadcrumbSeparator {
+  color: var(--ifm-color-emphasis-500);
+}
+
+.breadcrumbCurrent {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  padding-bottom: 1.5rem;
+}
+
+.heroTitle {
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.heroDescription {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+@media screen and (max-width: 996px) {
+  .page {
+    padding-top: 1.5rem;
+  }
+
+  .header {
+    padding-top: 1rem;
+  }
+
+  .heroDescription {
+    font-size: 1rem;
+  }
+}

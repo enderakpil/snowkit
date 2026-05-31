@@ -1,0 +1,27 @@
+import {CardGrid, HeroPanel, SectionTitle, Timeline} from '@site/src/components/snowkit/sections';
+import {ArrowLeftRight, ArrowRightToLine, Network, Shield, TrendingUp, LayoutTemplate, Zap} from 'lucide-react';
+
+export const leanDwhContent = {
+  hero: {badge: 'V2.0 NOW LIVE', title: 'Modern Data Warehousing, Simplified.', description: 'Lean DWH is a cloud-native framework designed for speed, agility, and massive scalability. Eliminate technical debt and build your data infrastructure in days, not months.', primaryButton: 'Get Started Free', secondaryButton: 'View Documentation'},
+  whyChoose: {title: 'Why choose Lean DWH?', description: 'Built for developers who value performance and maintainability over complex legacy enterprise suites.', items: [{icon: Zap, title: 'Zero-Latency Ingestion', description: 'Streaming pipelines that handle millions of events per second with automatic schema evolution and validation built-in.'}, {icon: Shield, title: 'Enterprise Security', description: 'RBAC, SOC2 Type II compliance, and end-to-end encryption. Your data never leaves your VPC.'}, {icon: Network, title: 'Unified Mesh', description: 'Connect all your data sources through a single semantic layer. No more silos.'}, {icon: LayoutTemplate, title: 'Native dbt Integration', description: 'Transform your data using the tools you already love. Lean DWH orchestrates your dbt projects with full observability.'}]},
+  lifecycle: {badge: 'The Blueprint', title: 'How Lean DWH Operates', description: "We've refined the data lifecycle into three high-performance phases, reducing infrastructure complexity by up to 70%.", steps: [{icon: ArrowRightToLine, number: '01', title: 'Ingest & Validate', description: 'Connect to 150+ sources via native connectors or custom webhooks. All data is automatically validated against your target schema before landing.'}, {icon: ArrowLeftRight, number: '02', title: 'Transform & Model', description: 'Apply business logic using SQL or Python. Our engine optimizes query performance and manages materialized views automatically to save costs.'}, {icon: TrendingUp, number: '03', title: 'Expose & Activate', description: 'Push clean data to BI tools, reverse ETL into your CRM, or expose via high-performance APIs for custom applications.'}]},
+  cta: {title: 'Ready to build your Lean DWH?', description: 'Join thousands of developers building the next generation of data-driven products on Snowkit Tech.', primaryButton: 'Create My Warehouse', secondaryButton: 'Book a Demo'},
+};
+
+<SectionTitle title = "Lean DWH" />
+
+<HeroPanel {...leanDwhContent.hero} />
+
+<SectionTitle title={leanDwhContent.whyChoose.title} description={leanDwhContent.whyChoose.description} action={<button className="text-sm font-bold text-[#0D649A] hover:underline">Compare all features</button>} />
+<CardGrid items={leanDwhContent.whyChoose.items} />
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle kicker={leanDwhContent.lifecycle.badge} title={leanDwhContent.lifecycle.title} description={leanDwhContent.lifecycle.description} />
+  <Timeline steps={leanDwhContent.lifecycle.steps} />
+</div>
+
+<div className="mt-10 rounded-[32px] bg-gradient-to-br from-[#0D649A] to-[#12395B] p-8 text-white shadow-xl">
+  <h2 className="text-3xl font-bold">{leanDwhContent.cta.title}</h2>
+  <p className="mt-3 max-w-2xl text-white/80">{leanDwhContent.cta.description}</p>
+  <div className="mt-8 flex flex-wrap gap-4"><button className="rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0D649A]">{leanDwhContent.cta.primaryButton}</button><button className="rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white">{leanDwhContent.cta.secondaryButton}</button></div>
+</div>

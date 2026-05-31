@@ -1,0 +1,15 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {SimpleTable, ToolPanel} from '@site/src/components/snowkit/sections';
+
+# SQL Editor
+
+<PageHeader title="SQL Editor" description="Write and execute Snowflake queries" />
+
+<div className="flex flex-col gap-4">
+  <ToolPanel title="Editor" description="Edit your query" action="Copy / Download">
+    <pre className="min-h-[280px] rounded-2xl bg-[#1A1F26] p-4 text-sm leading-relaxed text-slate-200">SELECT u.user_id, u.username, COUNT(o.order_id) AS total_orders\nFROM production.public.users u\nLEFT JOIN production.public.orders o ON u.user_id = o.user_id\nWHERE o.created_at &gt;= DATEADD(month, -3, CURRENT_TIMESTAMP())\nGROUP BY u.user_id, u.username\nORDER BY total_orders DESC\nLIMIT 50;</pre>
+  </ToolPanel>
+  <ToolPanel title="Results" description="Executed in 0.84s" action="5 rows">
+    <SimpleTable rows={[{user_id: 'U001', username: 'alice_dev', total_orders: '47', total_spent: '12840.5'}, {user_id: 'U002', username: 'bob_analyst', total_orders: '31', total_spent: '9420.0'}]} columns={['user_id', 'username', 'total_orders', 'total_spent']} />
+  </ToolPanel>
+</div>

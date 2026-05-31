@@ -1,0 +1,23 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {PricingCards} from '@site/src/components/snowkit/sections';
+import {CreditCard, Database, Shield} from 'lucide-react';
+
+export const billingContent = {
+  pricing: {annual: {drift: '$0', glacier: '$149', peak: 'Custom'}},
+  plans: [
+    {name: 'Drift', subtitle: 'Entry Level', priceKey: 'drift', features: [{text: '3 Static Active Nodes', included: true}, {text: 'Community Security Feed', included: true}, {text: 'Advanced Log Retention', included: false}], buttonText: 'Current Plan', icon: Database},
+    {name: 'Glacier', subtitle: 'Enterprise Core', priceKey: 'glacier', features: [{text: 'Unlimited Dynamic Nodes', included: true}, {text: 'Real-time Threat Mitigation', included: true}, {text: '30-Day Log Deep Analysis', included: true}, {text: 'Dedicated Arctic Support', included: true}], buttonText: 'Upgrade to Glacier', highlighted: true, badge: 'Most Deployed', icon: Shield},
+    {name: 'Peak', subtitle: 'Total Customization', priceKey: 'peak', features: [{text: 'Multi-Region Distribution', included: true}, {text: 'Custom Security Protocols', included: true}, {text: 'White-glove Infrastructure', included: true}], buttonText: 'Contact Solutions', buttonVariant: 'dark', icon: CreditCard},
+  ],
+};
+
+# Billing
+
+<PageHeader title="Pricing Plans" description="Choose the perfect plan for your Snowflake data operations" />
+
+<PricingCards plans={billingContent.plans} prices={billingContent.pricing.annual} />
+
+<div className="mt-20 text-center">
+  <img src="/img/logo.png" alt="Snowkit Logo" className="mx-auto h-32 w-auto opacity-80" />
+  <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--ifm-color-emphasis-700)]">Join thousands of teams already optimizing their Snowflake environment with Snowkit. All plans include a 30-day money-back guarantee.</p>
+</div>

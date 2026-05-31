@@ -1,0 +1,19 @@
+---
+title: Micro Batch Processing
+description: Near real-time data processing with micro batches.
+category: Guide
+section: DWH Solutions
+---
+
+## Why Micro-batch
+Micro-batch gives lower latency than daily batch with less complexity than full streaming.
+
+## Batch Window Design
+- Time-based windows for predictable cadence.
+- Volume-based windows for bursty traffic.
+- Late-arrival handling with replay support.
+
+## Production Tips
+- Track end-to-end freshness.
+- Add idempotent write keys.
+- Keep replay tooling ready.

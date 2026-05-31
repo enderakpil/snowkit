@@ -1,0 +1,58 @@
+---
+---
+
+import AccountManagementPage from '@site/src/components/Pages/AccountManagementPage';
+
+export const header = {
+  title: 'Arctic Multi-Account Governance',
+  description: 'Centralize control over your global organizational hierarchy, identity providers, and deep technical integrations from a single unified control plane.',
+};
+
+export const organizationHierarchies = {
+  title: 'Organization Hierarchies',
+  description: 'Manage resource nesting and policy inheritance across nodes.',
+  nodes: [
+    { name: 'Snowkit-Production-Root', subtitle: 'ID: sk-7702-root', accounts: '128 Accounts', policyStatus: 'STANDARD POLICY', isRoot: true },
+    { name: 'Data-Lake-Cluster-A', subtitle: 'Inherits from: Root', accounts: '42 Accounts', policyStatus: 'STRICT COMPLIANCE', isRoot: false },
+    { name: 'Analytics-Sandbox', subtitle: 'Ephemeral Nodes Enabled', isRoot: false },
+  ],
+};
+
+export const identitySSO = {
+  title: 'Identity & SSO',
+  providers: [
+    { name: 'Okta SSO', status: 'ACTIVE' },
+    { name: 'SCIM Provisioning', status: 'CONFIGURED' },
+  ],
+};
+
+export const systemStatus = {
+  title: 'SYSTEM STATUS',
+  uptime: '99.98%',
+  trend: '↑ 0.02%',
+};
+
+export const integrations = {
+  title: 'Deep Core Integrations',
+  description: 'Native pipeline and warehouse synchronization.',
+  services: [
+    { name: 'Snowflake DWH', description: 'Bidirectional metadata sync and automated role-based mapping.', status: 'CONNECTED' },
+    { name: 'dbt Cloud', description: 'Orchestrate semantic layers and lineage extraction directly.', status: 'SYNCING...' },
+    { name: 'Vanta Compliance', description: 'Automated SOC2 evidence collection for account drift.', status: 'SYNCING...' },
+  ],
+};
+
+export const guardrails = {
+  label: 'SECURITY PROTOCOL',
+  title: 'Automated Governance Guardrails',
+  description: 'Deploy preemptive policies that block non-compliant account creation and enforce strict tag mandatory schemas globally.',
+};
+
+<AccountManagementPage
+  header={header}
+  organizationHierarchies={organizationHierarchies}
+  identitySSO={identitySSO}
+  systemStatus={systemStatus}
+  integrations={integrations}
+  guardrails={guardrails}
+/>

@@ -1,0 +1,21 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid} from '@site/src/components/snowkit/sections';
+import {BarChart3, Database, Gauge, Search, Timer, Zap} from 'lucide-react';
+
+export const performanceManagementContent = {
+  header: {title: 'Performance Management', description: 'Maximize query performance and optimize compute utilization'},
+  optimizations: [
+    {title: 'Query Profiling', desc: 'Use QUERY_HISTORY and Query Profile to identify bottlenecks, expensive operations, and spillage to disk.', icon: Search, category: 'Diagnosis'},
+    {title: 'Clustering Keys', desc: 'Define clustering keys on large tables to improve micro-partition pruning and reduce scan time.', icon: Database, category: 'Storage'},
+    {title: 'Materialized Views', desc: 'Use materialized views for frequently accessed aggregations to avoid repeated computation.', icon: Zap, category: 'Compute'},
+    {title: 'Warehouse Scaling', desc: 'Configure multi-cluster warehouses with scaling policies for concurrent workload management.', icon: BarChart3, category: 'Compute'},
+    {title: 'Cache Optimization', desc: 'Leverage result cache, metadata cache, and warehouse cache for faster query responses.', icon: Timer, category: 'Performance'},
+    {title: 'Query Rewrite Patterns', desc: 'Optimize SQL patterns: avoid UNION (use UNION ALL), minimize subqueries, and use CTEs effectively.', icon: Gauge, category: 'SQL'},
+  ],
+};
+
+# Performance Management
+
+<PageHeader title={performanceManagementContent.header.title} description={performanceManagementContent.header.description} />
+
+<CardGrid items={performanceManagementContent.optimizations} />

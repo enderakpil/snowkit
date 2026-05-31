@@ -1,0 +1,27 @@
+import {CardGrid, HeroPanel, SectionTitle} from '@site/src/components/snowkit/sections';
+import {Layers, RefreshCw, Shield, Zap} from 'lucide-react';
+
+export const microBatchContent = {
+  hero: {badge: 'ARCHITECTURE EXCELLENCE', title: 'Micro-batch', highlight: 'Solution', subtitle: 'Near real-time data processing with efficient micro-batch patterns.', description: 'Snowkit bridges the gap between traditional overnight batching and complex real-time streaming. Our micro-batch engine processes data in high-frequency intervals, delivering low-latency insights without the operational overhead of constant stream processing.', primaryButton: 'Deploy Pattern', secondaryButton: 'View Blueprint', stats: [{value: '99.9%', label: 'RELIABILITY'}, {value: '< 15s', label: 'LATENCY'}, {value: '60%', label: 'COST SAVING'}]},
+  benefits: {title: 'Architectural Benefits', description: 'Optimized for high-performance data platforms that require both precision and speed.', items: [{icon: Zap, title: 'Near Real-Time', description: 'Achieve sub-minute data freshness without the complexity of persistent stream nodes.'}, {icon: Layers, title: 'Cost Efficient', description: 'Compute resources scale only when batches are active, slashing persistent idle costs.'}, {icon: Shield, title: 'Fault Tolerant', description: 'Built-in retry mechanisms and checkpointing ensure no data loss during pipeline interruptions.'}, {icon: RefreshCw, title: 'Idempotent', description: 'Run the same batch multiple times with identical results, ensuring absolute data integrity.'}]},
+  cta: {title: 'Ready to scale?', description: 'Start building near real-time pipelines today with our production-ready micro-batch solution.', primaryButton: 'Get Started', secondaryButton: 'Schedule a Demo'},
+};
+
+# Micro Batch
+
+<HeroPanel {...microBatchContent.hero} />
+
+<SectionTitle title={microBatchContent.benefits.title} description={microBatchContent.benefits.description} />
+<CardGrid items={microBatchContent.benefits.items} />
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title="Common Use Cases" />
+  <div className="grid gap-4 md:grid-cols-2">
+    {['CDC Processing', 'IoT Data Ingestion', 'Log Aggregation', 'Event Processing'].map((title) => <div key={title} className="rounded-2xl border border-[rgba(15,23,42,0.08)] bg-[rgba(13,100,154,0.03)] p-5 text-sm font-semibold text-[var(--ifm-color-emphasis-900)]">{title}</div>)}
+  </div>
+</div>
+
+<div className="mt-10 rounded-[32px] bg-gradient-to-br from-[#0D649A] to-[#12395B] p-8 text-white shadow-xl">
+  <h2 className="text-3xl font-bold">{microBatchContent.cta.title}</h2>
+  <p className="mt-3 max-w-2xl text-white/80">{microBatchContent.cta.description}</p>
+</div>

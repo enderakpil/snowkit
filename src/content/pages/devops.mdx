@@ -1,0 +1,33 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid, HeroPanel, SectionTitle, Timeline, ToolPanel} from '@site/src/components/snowkit/sections';
+import {BarChart, Cloud, CheckCircle2, GitCompare, GitBranch, Rocket, Shield} from 'lucide-react';
+
+export const devopsContent = {
+  hero: {title: 'Master Your DevOps Pipeline', description: "Automate, secure, and accelerate your infrastructure with Snowkit's high-velocity deployment engine. Built for teams that demand zero-downtime and total visibility.", primaryButton: 'Initialize Pipeline', secondaryButton: 'View Documentation'},
+  lifecycle: {title: 'DevOps Lifecycle', steps: [{id: '01', title: 'CI/CD Orchestration', description: 'Connect source control and define automated pipelines.', icon: GitBranch}, {id: '02', title: 'Infrastructure as Code', description: 'Automate resource provisioning with declarative templates.', icon: Cloud}, {id: '03', title: 'Automated Testing', description: 'Ensuring data and logic integrity before every deployment.', icon: CheckCircle2}, {id: '04', title: 'Continuous Deployment', description: 'Zero-downtime releases shifted seamlessly to production.', icon: Rocket}]},
+  phases: {phase02: {label: 'PHASE 02', title: 'Infrastructure as Code', description: "Manage your entire cloud footprint using Snowkit's streamlined Terraform-based syntax.", icon: GitCompare, codeSnippet: 'resource "snowkit_cluster" "primary" {\n  name     = "production-east"\n  nodes    = 12\n  provider = "aws"\n  region   = "us-east-1"\n  auto_scale = true\n}'}, phase03: {label: 'PHASE 03', title: 'Automated Testing', description: 'Continuous validation of schema, connectivity, and business logic logic.', icon: BarChart, metrics: [{label: 'Unit Tests', value: 98}, {label: 'Integration', value: 92}, {label: 'Security', value: 100}], status: 'Build #492 Passed', linkText: 'View Logs'}},
+  architecture: {title: 'Enterprise-Grade Architecture', description: 'Advanced controls for complex multi-cloud environments, ensuring stability at any scale.', features: [{title: 'Blue-Green Deployments', description: 'Toggle between production environments with zero downtime. Automated rollback if health checks fail.', icon: GitCompare}, {title: 'Drift Detection', description: 'Continuous monitoring of your actual infrastructure against your codebase. Instant alerts on unauthorized changes.', icon: GitBranch}, {title: 'Granular RBAC', description: 'Assign least-privilege permissions based on team roles. Full audit logs for every pipeline interaction.', icon: Shield}]},
+};
+
+# DevOps
+
+<HeroPanel title={devopsContent.hero.title} description={devopsContent.hero.description} primaryButton={devopsContent.hero.primaryButton} secondaryButton={devopsContent.hero.secondaryButton} stats={{title: 'Pipeline', label: 'stages', value: '5'}} />
+
+<SectionTitle title={devopsContent.lifecycle.title} />
+<Timeline steps={devopsContent.lifecycle.steps} />
+
+<div className="mt-10 grid gap-4 lg:grid-cols-2">
+  <ToolPanel title={devopsContent.phases.phase02.title} description={devopsContent.phases.phase02.description} action={devopsContent.phases.phase02.label}>
+    <pre className="overflow-x-auto rounded-2xl bg-[#1A1F26] p-4 text-sm leading-relaxed text-slate-200">{devopsContent.phases.phase02.codeSnippet}</pre>
+  </ToolPanel>
+  <ToolPanel title={devopsContent.phases.phase03.title} description={devopsContent.phases.phase03.description} action={devopsContent.phases.phase03.linkText}>
+    <div className="space-y-3">
+      {devopsContent.phases.phase03.metrics.map((metric) => <div key={metric.label} className="flex items-center justify-between rounded-xl border border-[rgba(15,23,42,0.08)] p-3 text-sm"><span>{metric.label}</span><span className="font-bold text-[#0D649A]">{metric.value}%</span></div>)}
+    </div>
+  </ToolPanel>
+</div>
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={devopsContent.architecture.title} description={devopsContent.architecture.description} />
+  <CardGrid items={devopsContent.architecture.features} />
+</div>

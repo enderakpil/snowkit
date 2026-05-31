@@ -1,0 +1,37 @@
+import {CardGrid, HeroPanel, SectionTitle, Timeline, ToolPanel} from '@site/src/components/snowkit/sections';
+import {Activity, Code2, FileCode, GitBranch, RefreshCw, Shield, Terminal, Zap} from 'lucide-react';
+
+export const utilsContent = {
+  hero: {badge: 'Developer Utilities', titleStart: 'Powerful Tools for', titleHighlight: 'Snowflake Developers', description: "Boost your team's productivity with a rich library of CLI tools, code generators, schema utilities, and automation scripts — all purpose-built for Snowflake environments.", primaryButtonText: 'Explore Tools', secondaryButtonText: 'Read the Docs'},
+  process: [{num: '01', title: 'Install CLI', desc: 'Add the Snowkit CLI to your local environment in seconds.'}, {num: '02', title: 'Connect', desc: 'Authenticate with your Snowflake account using SSO or key-pair auth.'}, {num: '03', title: 'Generate', desc: 'Scaffold SQL objects, dbt models, and pipeline configs automatically.'}, {num: '04', title: 'Deploy', desc: 'Push changes to your Snowflake environment with a single command.'}],
+  steps: {card1: {step: 'Step 01', title: 'CLI Installation', description: 'Get the Snowkit CLI installed globally via npm or pip. Cross-platform support for macOS, Linux, and Windows.', icon: Terminal, terminalCommand: 'npm install -g @snowkit/cli', linkText: 'View Installation Guide'}, card2: {step: 'Step 02', title: 'Code Generation', description: 'Generate boilerplate for tables, views, stored procedures, and dbt models from your existing schema.', icon: Code2, features: ['Auto-generate DDL from JSON schema', 'dbt model scaffolding', 'Stored procedure templates', 'Column lineage stubs']}, card3: {step: 'Step 03', title: 'Schema Utilities', description: 'Diff schemas across environments, detect drift, and export full DDL snapshots for version control.', icon: GitBranch, tags: ['Schema Diff', 'DDL Export', 'Drift Detection', 'Object Graph', 'ER Diagrams']}, card4: {step: 'Step 04', title: 'Automate Everything', description: 'Connect the CLI to your CI/CD pipelines to run migrations, validations, and deployments on every commit.', icon: Zap, buttonText: 'Explore Automation Docs'}},
+  advanced: {title: 'Advanced Utilities', description: 'Deep-dive tooling for power users who need full control over their Snowflake environment.', concepts: [{icon: Shield, title: 'Role & Privilege Auditor', description: 'Scan your Snowflake account for privilege creep, unused roles, and overly permissive grants.', linkText: 'Learn more'}, {icon: Activity, title: 'Query Performance Profiler', description: 'Identify slow queries, spilling operations, and pruning inefficiencies with automated recommendations.', linkText: 'Learn more'}, {icon: RefreshCw, title: 'Task & Stream Monitor', description: 'Visualize task graphs, stream lag metrics, and consumer offsets in a unified dashboard.', linkText: 'Learn more'}, {icon: FileCode, title: 'Variant Data Inspector', description: 'Explore semi-structured JSON, Parquet, and Avro data with schema inference and path suggestions.', linkText: 'Learn more'}]},
+};
+
+# Utils
+
+<HeroPanel badge={utilsContent.hero.badge} title={utilsContent.hero.titleStart} highlight={utilsContent.hero.titleHighlight} description={utilsContent.hero.description} primaryButton={utilsContent.hero.primaryButtonText} secondaryButton={utilsContent.hero.secondaryButtonText} />
+
+<SectionTitle title="Process" />
+<Timeline steps={utilsContent.process.map((item) => ({...item, icon: Zap}))} />
+
+<div className="mt-10 grid gap-4 lg:grid-cols-2">
+  <ToolPanel title={utilsContent.steps.card1.title} description={utilsContent.steps.card1.description} action={utilsContent.steps.card1.linkText}>
+    <pre className="rounded-2xl bg-[#1A1F26] p-4 text-xs text-slate-200">{utilsContent.steps.card1.terminalCommand}</pre>
+  </ToolPanel>
+  <ToolPanel title={utilsContent.steps.card2.title} description={utilsContent.steps.card2.description}>
+    <ul className="space-y-2 text-sm text-[var(--ifm-color-emphasis-700)]">{utilsContent.steps.card2.features.map((feature) => <li key={feature} className="flex items-center gap-2">• {feature}</li>)}</ul>
+  </ToolPanel>
+</div>
+
+<div className="mt-10 grid gap-4 lg:grid-cols-2">
+  <ToolPanel title={utilsContent.steps.card3.title} description={utilsContent.steps.card3.description}>
+    <div className="flex flex-wrap gap-2">{utilsContent.steps.card3.tags.map((tag) => <span key={tag} className="rounded-full bg-[rgba(13,100,154,0.08)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0D649A]">{tag}</span>)}</div>
+  </ToolPanel>
+  <ToolPanel title={utilsContent.steps.card4.title} description={utilsContent.steps.card4.description} action={utilsContent.steps.card4.buttonText} />
+</div>
+
+<div className="mt-10 rounded-[28px] bg-white p-6 shadow-sm">
+  <SectionTitle title={utilsContent.advanced.title} description={utilsContent.advanced.description} />
+  <CardGrid items={utilsContent.advanced.concepts} />
+</div>

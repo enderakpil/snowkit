@@ -1,0 +1,20 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {CardGrid} from '@site/src/components/snowkit/sections';
+import {BookOpen, FileText, GitBranch, Video} from 'lucide-react';
+
+export const resourcesContent = {
+  resources: [
+    {title: 'Snowflake Documentation', desc: 'Official documentation and reference guides', icon: BookOpen, category: 'Docs'},
+    {title: 'SQL Reference', desc: 'Complete SQL syntax and function reference', icon: FileText, category: 'Docs'},
+    {title: 'Getting Started Guide', desc: 'Step-by-step tutorials for new developers', icon: Video, category: 'Tutorial'},
+    {title: 'Best Practices', desc: 'Performance optimization and cost management', icon: FileText, category: 'Guide'},
+    {title: 'Community Scripts', desc: 'Open-source utilities and helper scripts', icon: GitBranch, category: 'Community'},
+    {title: 'Data Engineering Patterns', desc: 'Common patterns for ETL and data pipelines', icon: BookOpen, category: 'Guide'},
+  ],
+};
+
+# Resources
+
+<PageHeader title="Resources" description="Documentation, guides, and community resources" />
+
+<CardGrid items={resourcesContent.resources.map((item) => ({title: item.title, description: item.desc, category: item.category, icon: item.icon}))} />

@@ -1,0 +1,22 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {DocList} from '@site/src/components/snowkit/sections';
+
+export const docsCatalog = [
+  {slug: 'account-management-guide', title: 'Account Management Guide', description: 'Multi-account strategy and governance.', category: 'Guide'},
+  {slug: 'cost-optimization-playbook', title: 'Cost Optimization Playbook', description: 'Strategies to reduce Snowflake costs by up to 50%.', category: 'Playbook'},
+  {slug: 'cortex-functions-overview', title: 'Cortex Functions Overview', description: 'Using Snowflake Cortex for AI/ML.', category: 'Reference'},
+  {slug: 'dbt-setup-configuration', title: 'dbt Setup & Configuration', description: 'Complete guide to dbt with Snowflake.', category: 'Tutorial'},
+  {slug: 'devops-for-snowflake', title: 'DevOps for Snowflake', description: 'CI/CD pipelines and infrastructure as code.', category: 'Guide'},
+  {slug: 'document-ai-integration', title: 'Document AI Integration', description: 'Automated document processing pipelines.', category: 'Tutorial'},
+  {slug: 'lean-dwh-architecture', title: 'Lean DWH Architecture', description: 'Design patterns for lightweight data warehouses.', category: 'Architecture'},
+  {slug: 'micro-batch-processing', title: 'Micro Batch Processing', description: 'Near real-time data processing with micro batches.', category: 'Guide'},
+  {slug: 'openflow-pipeline-design', title: 'OpenFlow Pipeline Design', description: 'Building scalable data pipelines.', category: 'Guide'},
+  {slug: 'migration-runbook', title: 'Migration Runbook', description: 'Step-by-step migration from legacy platforms.', category: 'Runbook'},
+  {slug: 'performance-tuning-handbook', title: 'Performance Tuning Handbook', description: 'Query optimization and warehouse sizing.', category: 'Handbook'},
+];
+
+# Documentation
+
+<PageHeader title="Documentation" description="Comprehensive guides, tutorials, and API references" />
+
+<DocList docs={docsCatalog} />

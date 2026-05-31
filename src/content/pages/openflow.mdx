@@ -1,0 +1,22 @@
+import {CardGrid, HeroPanel, SectionTitle, ToolPanel} from '@site/src/components/snowkit/sections';
+import {Activity, BarChart3, ExternalLink, TrendingUp} from 'lucide-react';
+
+export const openFlowContent = {
+  hero: {badge: 'PRODUCT SPOTLIGHT', title: 'Stream Your Data with', highlight: 'OpenFlow Engine', description: 'High-throughput event streaming and architectural flow management. Orchestrate data pipelines that respond to global events in milliseconds.', primaryButton: 'Get Started', secondaryButton: 'Documentation', stats: [{label: 'throughout', value: '1.2GB/s'}, {label: 'uptime', value: '99.999%'}, {label: 'events', value: '44.8M'}, {label: 'avg dur', value: '14ms'}]},
+};
+
+# OpenFlow
+
+<HeroPanel {...openFlowContent.hero} />
+
+<SectionTitle title="Architectural Principles" description="OpenFlow was engineered with three non-negotiable core pillars that define every byte processed." />
+<CardGrid items={[{title: 'Infinite Throughput', description: 'Automatically shards and partitions incoming event streams to ensure zero congestion during traffic spikes.', icon: Activity}, {title: 'Adaptive Scaling', description: 'Predictive resource allocation adjusts your stream buffer size seconds before nodes reach capacity.', icon: TrendingUp}, {title: 'Visual Lineage', description: 'Transparent oversight of every data hop, allowing for granular debugging of complex multi-stage flows.', icon: BarChart3}]} />
+
+<div className="mt-10 grid gap-4 lg:grid-cols-2">
+  <ToolPanel title="Ultra-low Latency Processing" description="OpenFlow minimizes the hop-count between raw ingestion and warehouse landing, giving you the fastest possible feedback loop for operational data." action="Explore Scaling Patterns">
+    <ul className="space-y-2 text-sm text-[var(--ifm-color-emphasis-700)]"><li>Sub-20ms Average E2E Processing</li><li>Real-time Anomaly Detection</li></ul>
+  </ToolPanel>
+  <ToolPanel title="Enterprise-Grade Security" description="Data integrity and security are woven into the fabric of the OpenFlow engine. We ensure every packet is verified and every stream is isolated.">
+    <div className="space-y-3 text-sm text-[var(--ifm-color-emphasis-700)]"><div>TLS 1.3 Encryption</div><div>RBAC Control</div><div>Audit Logging</div></div>
+  </ToolPanel>
+</div>

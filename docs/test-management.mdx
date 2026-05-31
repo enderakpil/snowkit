@@ -1,0 +1,31 @@
+---
+sidebar_position: 5
+title: "Code Management"
+---
+
+# Code Management
+
+Yo page ma code management sambandhi guide cha.
+
+### Mongo example (Node.js)
+
+```javascript
+// Install: npm install mongodb
+import { MongoClient } from 'mongodb';
+
+const uri = 'mongodb+srv://<user>:<password>@cluster0.mongodb.net/mydb?retryWrites=true&w=majority';
+const client = new MongoClient(uri);
+
+async function run() {
+  try {
+    await client.connect();
+    const collection = client.db('mydb').collection('codebooks');
+    const doc = await collection.findOne({ key: 'example' });
+    console.log('Found:', doc);
+  } finally {
+    await client.close();
+  }
+}
+
+run().catch(console.error);
+```

@@ -1,0 +1,15 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {SimpleTable, ToolPanel} from '@site/src/components/snowkit/sections';
+
+# Utilities
+
+<PageHeader title="SQL Formatter" description="Format and beautify your SQL queries" />
+
+<div className="grid gap-4 lg:grid-cols-2">
+  <ToolPanel title="Input" description="Paste SQL to format it." action="Format SQL">
+    <pre className="min-h-[240px] rounded-2xl border border-[rgba(15,23,42,0.08)] bg-[rgba(13,100,154,0.03)] p-4 text-sm leading-relaxed text-[var(--ifm-color-emphasis-700)]">select u.user_id,u.username,count(o.order_id) as total_orders from users u left join orders o on u.user_id=o.user_id where o.status='completed' group by u.user_id,u.username order by total_orders desc limit 10;</pre>
+  </ToolPanel>
+  <ToolPanel title="Output" description="Formatted SQL will appear here." action="Copy">
+    <pre className="min-h-[240px] rounded-2xl border border-[rgba(15,23,42,0.08)] bg-[#1A1F26] p-4 text-sm leading-relaxed text-slate-200">SELECT\n  u.user_id,\n  u.username,\n  COUNT(o.order_id) AS total_orders\nFROM users u\nLEFT JOIN orders o\n  ON u.user_id = o.user_id\nWHERE o.status = 'completed'\nGROUP BY\n  u.user_id,\n  u.username\nORDER BY total_orders DESC\nLIMIT 10;</pre>
+  </ToolPanel>
+</div>

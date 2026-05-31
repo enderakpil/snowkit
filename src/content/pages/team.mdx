@@ -1,0 +1,57 @@
+import PageHeader from '@site/src/components/PageHeader';
+
+export const teamContent = {
+  hero: {title: 'Meet the minds behind Snowkit Tech.', description: 'Our world-class team is a collective of engineers, researchers, and creators dedicated to building the future of enterprise atmospheric computing.'},
+  about: {title: 'About the Team', description: 'At Snowkit, we foster a culture of radical transparency and relentless curiosity. Our distributed team spans across four continents, bringing together diverse perspectives that drive our technological breakthroughs. We believe that the best products are built by people who feel empowered to take risks and challenge the status quo.', tags: ['REMOTE FIRST', 'INNOVATION DRIVEN'], image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80'},
+  categories: [
+    {category: 'Engineering Team', members: [{name: 'David Chen', role: 'VP of Engineering', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'}, {name: 'Sarah Miller', role: 'Lead Architect', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'}, {name: 'James Wilson', role: 'Backend Engineer', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80'}, {name: 'Elena Rodriguez', role: 'Frontend Specialist', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80'}]},
+    {category: 'Platform Team', members: [{name: 'Marcus Thorne', role: 'Head of Infrastructure', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80'}, {name: 'Maya Patel', role: 'Cloud Architect', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80'}]},
+    {category: 'AI Research Team', members: [{name: 'Dr. Robert Vance', role: 'Chief AI Scientist', image: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=400&q=80'}, {name: 'Lena Cho', role: 'ML Engineer', image: 'https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?w=400&q=80'}]},
+    {category: 'Developer Relations', members: [{name: 'Simon Peters', role: 'DevRel Manager', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80'}]},
+  ],
+  cta: {title: 'Want to join the team?', description: "We\'re always looking for brilliant minds to help us push the boundaries of what\'s possible.", buttonText: 'View Open Positions'},
+};
+
+# Team
+
+<PageHeader title={teamContent.hero.title} description={teamContent.hero.description} />
+
+<div className="mb-20 grid gap-8 md:grid-cols-[2fr_1fr]">
+  <div className="rounded-[28px] border border-[rgba(15,23,42,0.08)] bg-white p-8 shadow-sm">
+    <h2 className="text-[22px] font-bold text-[#0D649A]">{teamContent.about.title}</h2>
+    <p className="mt-5 text-[14px] leading-8 text-[var(--ifm-color-emphasis-700)]">{teamContent.about.description}</p>
+    <div className="mt-5 flex flex-wrap gap-2.5">
+      {teamContent.about.tags.map((tag) => <span key={tag} className="rounded-full bg-[#12395B] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white">{tag}</span>)}
+    </div>
+  </div>
+  <img src={teamContent.about.image} alt="About the Team" className="h-full min-h-[250px] w-full rounded-[28px] object-cover shadow-sm" />
+</div>
+
+<div className="space-y-16">
+  {teamContent.categories.map((group) => (
+    <div key={group.category}>
+      <div className="mb-8 flex items-center gap-6">
+        <h2 className="whitespace-nowrap text-[18px] font-bold text-[var(--ifm-color-emphasis-900)]">{group.category}</h2>
+        <div className="h-px flex-1 bg-[rgba(15,23,42,0.08)]" />
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {group.members.map((member) => (
+          <div key={member.name} className="rounded-[20px] border border-[rgba(15,23,42,0.08)] bg-white p-4 pb-5 shadow-sm transition-shadow hover:shadow-md">
+            <div className="relative mb-5 aspect-square overflow-hidden rounded-2xl bg-[rgba(15,23,42,0.04)]">
+              <img src={member.image} alt={member.name} className="h-full w-full object-cover grayscale opacity-90 transition-all duration-500 hover:scale-105 hover:grayscale-0 hover:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5" />
+            </div>
+            <h3 className="text-[15px] font-bold text-[var(--ifm-color-emphasis-900)]">{member.name}</h3>
+            <p className="mt-1 text-[11px] font-semibold tracking-wide text-[#0D649A]">{member.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<div className="mt-24 rounded-[32px] bg-gradient-to-br from-[#0D649A] to-[#12395B] p-12 text-center text-white shadow-xl md:p-16">
+  <h2 className="text-[32px] font-bold tracking-tight md:text-[40px]">{teamContent.cta.title}</h2>
+  <p className="mx-auto mt-4 max-w-2xl text-[15px] font-medium leading-8 text-white/90">{teamContent.cta.description}</p>
+  <button className="mt-10 rounded-2xl bg-white px-8 py-4 text-[14px] font-bold text-[#0D649A] shadow-lg">{teamContent.cta.buttonText}</button>
+</div>

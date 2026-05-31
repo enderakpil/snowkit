@@ -1,0 +1,18 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {ToolPanel} from '@site/src/components/snowkit/sections';
+import {Database, Table2} from 'lucide-react';
+
+# Schema Explorer
+
+<PageHeader title="Schema Explorer" description="Browse databases, schemas, and tables" />
+
+<div className="grid gap-4 lg:grid-cols-3">
+  <ToolPanel title="Databases" description="PRODUCTION, STAGING, DEVELOPMENT">
+    <div className="space-y-3 text-sm text-[var(--ifm-color-emphasis-700)]">
+      <div className="flex items-center gap-2 rounded-xl border border-[rgba(15,23,42,0.08)] p-3"><Database className="h-4 w-4 text-[#0D649A]" /> PRODUCTION</div>
+      <div className="flex items-center gap-2 rounded-xl border border-[rgba(15,23,42,0.08)] p-3"><Database className="h-4 w-4 text-[#0D649A]" /> STAGING</div>
+      <div className="flex items-center gap-2 rounded-xl border border-[rgba(15,23,42,0.08)] p-3"><Database className="h-4 w-4 text-[#0D649A]" /> DEVELOPMENT</div>
+    </div>
+  </ToolPanel>
+  <div className="lg:col-span-2"><ToolPanel title="Table Details" description="Select a table from the explorer to view its schema details, column types, and sample data."><div className="rounded-2xl border border-dashed border-[rgba(15,23,42,0.12)] p-8 text-center text-sm text-[var(--ifm-color-emphasis-500)]"><Table2 className="mx-auto mb-2 h-10 w-10 text-[rgba(13,100,154,0.3)]" />No table selected</div></ToolPanel></div>
+</div>

@@ -1,0 +1,43 @@
+---
+sidebar_position: 1
+---
+
+# Introduction to Snowkit Tech
+
+Build, deploy, and scale your arctic-ready infrastructure using the Snowkit Framework. The primitive building blocks for distributed systems in high-latency environments.
+
+## What this site covers
+
+- Product and platform documentation.
+- Incremental migration notes for the existing React app.
+- Content-first pages that non-developers can edit in MDX.
+
+## Getting started
+
+Use the docs sidebar to move through the site, or start with the homepage to see the preserved Snowkit layout.
+
+### Migration approach
+
+The current site keeps the existing Docusaurus structure and layers the Snowkit design system on top of it. That means the homepage, docs, and blog all stay in their expected folders while the UI and content move over gradually.
+
+## Reusable component example
+
+You can embed React components directly in `.mdx` files. Docusaurus recommends keeping reusable UI in separate `.js` files and importing or globally registering them through `@theme/MDXComponents`.
+
+<SnowkitFeatureShowcase
+	badge="Reusable React component"
+	title="Introduction to Snowkit Tech"
+	description="Build, deploy, and scale your arctic-ready infrastructure using the Snowkit Framework."
+	features={[
+		{
+			title: 'High-Velocity Engine',
+			description: 'Experience sub-millisecond latency for node communication across global regions.',
+		},
+		{
+			title: 'Secure by Default',
+			description: 'End-to-end encryption with zero-trust architecture baked into every node interaction.',
+		},
+	]}
+	ctaLabel="Open dashboard"
+	ctaHref="/dashboard"
+/>

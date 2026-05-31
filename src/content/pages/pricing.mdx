@@ -1,0 +1,17 @@
+import PageHeader from '@site/src/components/PageHeader';
+import {PricingCards} from '@site/src/components/snowkit/sections';
+import {Shield, Sparkles, Zap} from 'lucide-react';
+
+export const pricingContent = {
+  plans: [
+    {name: 'Starter', price: '$49', description: 'Perfect for small teams and startups', features: ['Up to 3 Active Warehouses', '500 Queries Per Day', 'Basic DWH Solutions', '14-day Data Retention', 'Community Support'], icon: Sparkles, buttonText: 'Start for free'},
+    {name: 'Professional', price: '$199', description: 'Best for growing data environments', features: ['Unlimited Warehouses', '5,000 Queries Per Day', 'All DWH Solutions', 'Advanced Gen AI Core', '90-day Data Retention', 'Priority Email Support', 'Cost Optimization Tools'], icon: Zap, buttonText: 'Get started', popular: true, highlighted: true, badge: 'Most Popular'},
+    {name: 'Enterprise', price: 'Custom', description: 'For large scale enterprise operations', features: ['Dedicated Infrastructure', 'Unlimited Queries', 'Custom Gen AI Solutions', 'Unlimited Data Retention', '24/7 Phone & Slack Support', 'Migration Services', 'SLA Guarantees'], icon: Shield, buttonText: 'Contact Sales'},
+  ],
+};
+
+# Pricing
+
+<PageHeader title="Pricing Plans" description="Choose the perfect plan for your Snowflake data operations" />
+
+<PricingCards plans={pricingContent.plans.map((plan) => ({...plan, priceKey: plan.name.toLowerCase()}))} prices={{starter: '$49', professional: '$199', enterprise: 'Custom'}} />
