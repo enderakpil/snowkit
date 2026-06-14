@@ -1,18 +1,18 @@
-import clsx from 'clsx';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
-import { useLocation } from '@docusaurus/router';
+import clsx from "clsx";
+import ErrorBoundary from "@docusaurus/ErrorBoundary";
+import { useLocation } from "@docusaurus/router";
 import {
   PageMetadata,
   SkipToContentFallbackId,
   ThemeClassNames,
-} from '@docusaurus/theme-common';
-import SkipToContent from '@theme/SkipToContent';
-import AnnouncementBar from '@theme/AnnouncementBar';
-import LayoutProvider from '@theme/Layout/Provider';
-import ErrorPageContent from '@theme/ErrorPageContent';
-import Navbar from '../../components/layout/Navbar';
-import AppSidebar from '../../components/layout/AppSidebar';
-import Footer from '../../components/layout/Footer';
+} from "@docusaurus/theme-common";
+import SkipToContent from "@theme/SkipToContent";
+import AnnouncementBar from "@theme/AnnouncementBar";
+import LayoutProvider from "@theme/Layout/Provider";
+import ErrorPageContent from "@theme/ErrorPageContent";
+import Navbar from "../../components/layout/Navbar";
+import AppSidebar from "../../components/layout/AppSidebar";
+import Footer from "../../components/layout/Footer";
 
 export default function Layout({
   children,
@@ -22,8 +22,8 @@ export default function Layout({
   wrapperClassName,
 }) {
   const location = useLocation();
-  const isDashboard = location.pathname === '/dashboard';
-  const isHome = location.pathname === '/';
+  const isDashboard = location.pathname === "/dashboard";
+  const isHome = location.pathname === "/";
 
   return (
     <LayoutProvider>
@@ -39,12 +39,20 @@ export default function Layout({
             className={clsx(
               ThemeClassNames.layout.main.container,
               ThemeClassNames.wrapper.main,
-              'sk-main',
-              isDashboard && 'w-full',
+              "sk-main",
+              isDashboard && "w-full",
               wrapperClassName,
-            )}>
-            <div className={clsx('sk-main-inner', isHome ? 'sk-page-full' : 'sk-page')}>
-              <ErrorBoundary fallback={(params) => <ErrorPageContent {...params} />}>
+            )}
+          >
+            <div
+              className={clsx(
+                "sk-main-inner",
+                isHome ? "sk-page-full" : "sk-page",
+              )}
+            >
+              <ErrorBoundary
+                fallback={(params) => <ErrorPageContent {...params} />}
+              >
                 {children}
               </ErrorBoundary>
             </div>

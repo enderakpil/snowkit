@@ -1,0 +1,110 @@
+---
+id: test-page
+title: Test Page
+description: A test page to verify Docusaurus auto-generates pages from MDX files
+sidebar_label: Test Page
+sidebar_position: 1
+tags:
+  - test
+  - docusaurus
+  - mdx
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Test Page 🚀
+
+This is a **test MDX file** to verify that Docusaurus automatically generates a page when you:
+
+1. Add an `.mdx` file inside the `docs/` folder
+2. Register its `id` in `sidebars.js`
+
+:::tip What is MDX?
+MDX lets you use **JSX (React components)** inside Markdown files. That's why this file ends in `.mdx` instead of `.md`.
+:::
+
+---
+
+## Section 1 — Basic Markdown
+
+You can write **bold**, _italic_, and `inline code` just like regular Markdown.
+
+Here's a code block:
+
+```js title="hello.js"
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("Docusaurus"));
+```
+
+---
+
+## Section 2 — MDX Feature: React Component
+
+Below is a live React component (Tabs) rendered inside this MDX file:
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+
+```js
+const message = "Hello from JS tab!";
+console.log(message);
+```
+
+  </TabItem>
+  <TabItem value="py" label="Python">
+
+```py
+message = "Hello from Python tab!"
+print(message)
+```
+
+  </TabItem>
+</Tabs>
+
+---
+
+## Section 3 — Admonitions
+
+:::note
+This is a **note** admonition. Use it for general information.
+:::
+
+:::warning
+This is a **warning**. Something important the user should know.
+:::
+
+:::danger
+This is a **danger** block. Use it for critical warnings.
+:::
+
+:::info
+This is an **info** block. Great for tips and additional context.
+:::
+
+---
+
+## Section 4 — Table
+
+| Feature     | Supported | Notes                       |
+| ----------- | --------- | --------------------------- |
+| Markdown    | ✅        | Full GFM support            |
+| React (JSX) | ✅        | Import components freely    |
+| Frontmatter | ✅        | YAML at the top of the file |
+| Admonitions | ✅        | Note, Tip, Warning, Danger  |
+| Code Blocks | ✅        | With syntax highlighting    |
+
+---
+
+## ✅ If You Can See This Page
+
+**Congratulations!** Docusaurus successfully:
+
+- Detected your `.mdx` file in the `docs/` folder
+- Matched the `id` from your `sidebars.js`
+- Auto-generated a route and rendered this page
+
+You're good to go! 🎉

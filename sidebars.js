@@ -16,35 +16,33 @@
  */
 const sidebars = {
   tutorialSidebar: [
-    'intro',
+    "intro",
+    "test-page",
     {
-      type: 'category',
-      label: 'DWH Solutions',
+      type: "category",
+      label: "DWH Solutions",
       items: [
-        'lean-dwh-architecture',
-        'micro-batch-processing',
-        'openflow-pipeline-design',
-        'dbt-setup-configuration',
+        "lean-dwh-architecture",
+        "micro-batch-processing",
+        "openflow-pipeline-design",
+        "dbt-setup-configuration",
       ],
     },
     {
-      type: 'category',
-      label: 'Best Practices',
+      type: "category",
+      label: "Best Practices",
       items: [
-        'account-management-guide',
-        'cost-optimization-playbook',
-        'devops-for-snowflake',
-        'migration-runbook',
-        'performance-tuning-handbook',
+        "account-management-guide",
+        "cost-optimization-playbook",
+        "devops-for-snowflake",
+        "migration-runbook",
+        "performance-tuning-handbook",
       ],
     },
     {
-      type: 'category',
-      label: 'Gen AI',
-      items: [
-        'cortex-functions-overview',
-        'document-ai-integration',
-      ],
+      type: "category",
+      label: "Gen AI",
+      items: ["cortex-functions-overview", "document-ai-integration"],
     },
   ],
 };

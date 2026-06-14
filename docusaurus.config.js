@@ -4,63 +4,63 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
-import {themes as prismThemes} from 'prism-react-renderer';
+import { themes as prismThemes } from "prism-react-renderer";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Snowkit Docs',
-  tagline: 'Introduction to Snowkit Tech',
-  favicon: 'img/logo.png',
+  title: "Snowkit Docs",
+  tagline: "Introduction to Snowkit Tech",
+  favicon: "img/logo.png",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: false, // Improve compatibility with the upcoming Docusaurus v4
   },
 
   // Set the production url of your site here
-  url: 'https://snowkit.example.com',
+  url: "https://snowkit.example.com",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: "/",
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'snowkit',
-  projectName: 'snowkit-docs',
+  organizationName: "snowkit",
+  projectName: "snowkit-docs",
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: "throw",
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
+    defaultLocale: "en",
+    locales: ["en"],
   },
 
   presets: [
     [
-      'classic',
+      "classic",
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
-          sidebarPath: './sidebars.js',
+          sidebarPath: "./sidebars.js",
         },
         blog: {
           showReadingTime: true,
           feedOptions: {
-            type: ['rss', 'atom'],
+            type: ["rss", "atom"],
             xslt: true,
           },
           // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
+          onInlineTags: "warn",
+          onInlineAuthors: "warn",
+          onUntruncatedBlogPosts: "warn",
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: "./src/css/custom.css",
         },
       }),
     ],
@@ -70,54 +70,55 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: "img/docusaurus-social-card.jpg",
       colorMode: {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'Snowkit Docs',
+        title: "Snowkit Docs",
         logo: {
-          alt: 'Snowkit',
-          src: 'img/logo.png',
+          alt: "Snowkit",
+          src: "img/logo.png",
         },
         items: [
           {
-            to: '/documentation',
-            position: 'left',
-            label: 'Docs',
+            type: "docSidebar", // ← change this
+            sidebarId: "tutorialSidebar", // ← must match your sidebars.js key
+            position: "left",
+            label: "Docs",
           },
-          {to: '/dashboard', label: 'Dashboard', position: 'left'},
-          {to: '/pricing', label: 'Pricing', position: 'left'},
-          {to: '/team', label: 'Team', position: 'left'},
+          { to: "/dashboard", label: "Dashboard", position: "left" },
+          { to: "/pricing", label: "Pricing", position: "left" },
+          { to: "/team", label: "Team", position: "left" },
           {
-            href: 'https://github.com/snowkit/snowkit-docs',
-            label: 'GitHub',
-            position: 'right',
+            href: "https://github.com/snowkit/snowkit-docs",
+            label: "GitHub",
+            position: "right",
           },
         ],
       },
       footer: {
-        style: 'dark',
+        style: "dark",
         links: [
           {
-            title: 'Docs',
+            title: "Docs",
             items: [
               {
-                label: 'Documentation',
-                to: '/documentation',
+                label: "Documentation",
+                to: "/documentation",
               },
             ],
           },
           {
-            title: 'Community',
+            title: "Community",
             items: [
               {
-                label: 'Dashboard',
-                to: '/dashboard',
+                label: "Dashboard",
+                to: "/dashboard",
               },
               {
-                label: 'GitHub',
-                href: 'https://github.com/snowkit/snowkit-docs',
+                label: "GitHub",
+                href: "https://github.com/snowkit/snowkit-docs",
               },
             ],
           },
